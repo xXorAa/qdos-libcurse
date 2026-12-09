@@ -4,7 +4,7 @@ int
 wprintw(WINDOW *win, char *fmt, ...)
 {
   char buf[BUFSIZ];
-  register va_list arg;
+  va_list arg;
 
   va_start(arg,fmt);
   (void)vsprintf(buf,fmt,arg);
