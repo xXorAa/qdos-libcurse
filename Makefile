@@ -6,6 +6,9 @@ SED =	sed
 CPFLAGS =
 LDFLAGS = -lcurses -bufl50K -bufp100K
 RM  = rm -f
+AS68 ?= as68
+AS = $(AS68)
+ASFLAGS =
 I = WIN1_SYS_INCLUDE_
 
 PROGS = infocmp tput tic
@@ -77,7 +80,7 @@ OBJS =  ACS_o       ADDCHNS_o   ADDCH_o     ADDNSTR_o   ADDSTR_o \
 IOSOBJ =    _condetail_o    _conread_o      _conwrite_o      _initcon_o \
             libcurse_o      qltermios_o
 
-.SUFFIXES : _x _s _asm _o _rel _hdr _h
+.SUFFIXES : _x _s _o _rel _hdr _h
 
 all:		libcurses_a
 #		@for i in $(SUBDIRS);\
@@ -107,7 +110,7 @@ testprog :  testprog_o
 
 _x_o:
     cpp -A ${CPPFLAGS} $*_x $*_s
-    ${AS} ${ASFLAGS} $*_s
+    ${AS68} $*_s -o $*_o
     ${RM} $*_s
 
 _x_s:
@@ -117,10 +120,7 @@ _c_o:
     ${CC} ${CFLAGS} $<
 
 _s_o:
-    ${AS} ${ASFLAGS} $<
-
-_asm_o :
-    qmac $*_asm -ERRORS $*_list -BIN $*_o -NOWINDS
+    ${AS68} $< -o $*_o
 
 _hdr_h :
     packhdr $*_hdr $*_h

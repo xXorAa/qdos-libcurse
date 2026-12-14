@@ -7,8 +7,12 @@ endif
 ifneq ($(filter default undefined,$(origin CPP)),)
 CPP = qdos-cpp
 endif
-QMAC ?= qmac
-SLB ?= slb
+ifneq ($(filter default undefined,$(origin AR)),)
+AR = m68k-unknown-qdos-ar
+endif
+ifneq ($(filter default undefined,$(origin ARFLAGS)),)
+ARFLAGS = --target=elf32-m68k rcs
+endif
 SED ?= sed
 CFLAGS ?= -O
 PREFIX ?= /usr/local/qdos
@@ -92,16 +96,13 @@ install: libcurses.a curses.h term.h
 	$(INSTALL) -m 644 curses.h term.h "$(PREFIX)/share/qdos/include/"
 
 libcurses.a: libcurse.o $(OBJS) $(IOSOBJ)
-	$(SLB) -L$@.deps $(OBJS) $(IOSOBJ)
-	tsort $@.deps > $@.members
-	$(RM) $@.tmp
-	$(SLB) -cr $@.tmp libcurse.o
-	$(SLB) -cr -m$@.members $@.tmp
-	mv $@.tmp $@
-	$(RM) $@.deps $@.members
+	$(RM) -f $@
+	$(AR) $(ARFLAGS) $@ libcurse.o $(OBJS) $(IOSOBJ)
 
-libcurse.o: libcurse.asm
-	$(QMAC) $< -NOLIST --sroff -o $@
+AS68 ?= as68
+
+libcurse.o: libcurse.s
+	$(AS68) $< -o $@
 
 # The template emits preprocessor directives through macro expansion.
 term.h: term_basic bool.cap numeric.cap str.cap
