@@ -80,11 +80,9 @@ struct UFB * uptr;
 
 
 static
-long	termios_conwrite (uptr, buf, len)
-struct UFB * uptr;
-char *buf;
-size_t len;
+int	termios_conwrite _LIB_F3_ (struct UFB *, uptr, void *, buffer, unsigned int, len)
 {
+	char *buf = buffer;
 	int 	mode, strip, ink, scroll_size, to_write;
 	chanid_t  chid	  = uptr->ufbfh;
 
@@ -268,4 +266,4 @@ SET_UNDERLINE_MODE:
 /*===================================================================
  *		Default vector points to this routine
  *------------------------------------------------------------------*/
-int 	(*_conwrite)() = termios_conwrite;
+int 	(*_conwrite)(struct UFB *, void *, unsigned int) = termios_conwrite;

@@ -45,10 +45,10 @@
 
 static
 int     curses_default_conread _LIB_F3_ (struct UFB *,      uptr, \
-                                         unsigned char *,   buf, \
-                                         size_t,            len)
+                                         void *,            buffer, \
+                                         unsigned int,      len)
 {
-    unsigned char    *ptr, *bufend;
+    unsigned char    *buf = buffer, *ptr, *bufend;
     long    delay;
     chanid_t    chid    = uptr->ufbfh;
     timeout_t   timeout = _GetTimeout(uptr);
@@ -204,5 +204,5 @@ DO_EXIT:
 /*===================================================================
  *      Default vector points to this routine
  *------------------------------------------------------------------*/
-int     (*_conread)() = curses_default_conread;
+int     (*_conread)(struct UFB *, void *, unsigned int) = curses_default_conread;
 

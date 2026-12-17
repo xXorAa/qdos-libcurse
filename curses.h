@@ -468,7 +468,7 @@ extern int filter _P_((void));
 extern void use_env _P_((bool bf));
 extern int putwin _P_((WINDOW *win,FILE *filep));
 extern WINDOW * getwin _P_((FILE * filep));
-extern delay_output _P_((int ms));
+extern int delay_output _P_((int ms));
 extern int flushinp _P_((void));
 extern WINDOW *newwin _P_((int nlines,int ncols,int begy,int begx));
 extern int delwin _P_((WINDOW *win));
